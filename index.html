@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anuj Furnitures</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    background: linear-gradient(135deg, #ffe8c2, #fff5e1);
+    color: #333;
+  }
+
+  header {
+    background: linear-gradient(90deg, #ff8c00, #ff6f61);
+    color: white;
+    text-align: center;
+    padding: 20px 10px;
+    position: relative;
+  }
+
+  header h1 {
+    font-size: 2em;
+  }
+
+  .tagline {
+    font-size: 1.2em;
+    color: yellow;
+    animation: blink 1.5s infinite;
+    margin-top: 5px;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  .lang-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: white;
+    border: none;
+    color: #ff6f61;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    background: #fff3e0;
+    padding: 15px;
+  }
+
+  .nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    margin: 10px 20px;
+    transition: 0.3s;
+  }
+
+  .nav a:hover {
+    color: #ff6f61;
+  }
+
+  .products {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .product {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 15px;
+    width: 130px;
+    text-align: center;
+    transition: 0.3s;
+  }
+
+  .product:hover {
+    transform: scale(1.05);
+  }
+
+  .product i {
+    font-size: 35px;
+    color: #ff6f61;
+  }
+
+  .about {
+    background: #fff3e0;
+    padding: 30px;
+    text-align: center;
+  }
+
+  .about h2 {
+    color: #ff6f61;
+  }
+
+  footer {
+    text-align: center;
+    padding: 15px;
+    background: #ff8c00;
+    color: white;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 600px) {
+    .product { width: 45%; }
+    header h1 { font-size: 1.5em; }
+  }
+</style>
+
+<!-- FontAwesome Icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header>
+  <h1 id="title">Anuj Furnitures</h1>
+  <p class="tagline" id="tagline">"Comfort Crafted for Every Home"</p>
+  <button class="lang-btn" onclick="toggleLanguage()">हिंदी</button>
+</header>
+
+<div class="nav">
+  <a href="#">Home</a>
+  <a href="#">About</a>
+  <a href="#">Contact</a>
+</div>
+
+<section class="products">
+  <div class="product"><i class="fas fa-chair"></i><p id="chair">Chair</p></div>
+  <div class="product"><i class="fas fa-couch"></i><p id="sofa">Sofa</p></div>
+  <div class="product"><i class="fas fa-archive"></i><p id="almirah">Almirah</p></div>
+  <div class="product"><i class="fas fa-bed"></i><p id="bed">Bed</p></div>
+  <div class="product"><i class="fas fa-tv"></i><p id="tv">TV</p></div>
+  <div class="product"><i class="fas fa-blanket"></i><p id="blanket">Blanket</p></div>
+  <div class="product"><i class="fas fa-blender"></i><p id="mixer">Mixer</p></div>
+  <div class="product"><i class="fas fa-coffee"></i><p id="kettle">Kettle</p></div>
+</section>
+
+<section class="about">
+  <h2 id="about-heading">About Anuj Furnitures</h2>
+  <p id="about-text">
+    Welcome to Anuj Furnitures — where quality meets comfort. We offer a wide range of modern,
+    durable, and stylish furniture pieces to make your home beautiful. Whether you need a
+    cozy sofa, a sturdy bed, or an elegant almirah, we’ve got it all at affordable prices.
+  </p>
+</section>
+
+<footer>
+  <p>&copy; 2025 Anuj Furnitures | All Rights Reserved</p>
+</footer>
+
+<script>
+let currentLang = "en";
+
+const text = {
+  en: {
+    title: "Anuj Furnitures",
+    tagline: "\"Comfort Crafted for Every Home\"",
+    chair: "Chair",
+    sofa: "Sofa",
+    almirah: "Almirah",
+    bed: "Bed",
+    tv: "TV",
+    blanket: "Blanket",
+    mixer: "Mixer",
+    kettle: "Kettle",
+    aboutHeading: "About Anuj Furnitures",
+    aboutText: "Welcome to Anuj Furnitures — where quality meets comfort. We offer a wide range of modern, durable, and stylish furniture pieces to make your home beautiful. Whether you need a cozy sofa, a sturdy bed, or an elegant almirah, we’ve got it all at affordable prices.",
+  },
+  hi: {
+    title: "अनुज फर्नीचर",
+    tagline: "\"हर घर के लिए आरामदायक और सुंदर फर्नीचर\"",
+    chair: "कुर्सी",
+    sofa: "सोफ़ा",
+    almirah: "अलमारी",
+    bed: "बिस्तर",
+    tv: "टीवी",
+    blanket: "कंबल",
+    mixer: "मिक्सर",
+    kettle: "केतली",
+    aboutHeading: "अनुज फर्नीचर के बारे में",
+    aboutText: "अनुज फर्नीचर में आपका स्वागत है — जहाँ गुणवत्ता और आराम का मेल होता है। हम आधुनिक, टिकाऊ और सुंदर फर्नीचर की एक विस्तृत श्रृंखला प्रदान करते हैं ताकि आपका घर और भी शानदार लगे।",
+  },
+};
+
+function toggleLanguage() {
+  currentLang = currentLang === "en" ? "hi" : "en";
+  const lang = text[currentLang];
+  document.getElementById("title").textContent = lang.title;
+  document.getElementById("tagline").textContent = lang.tagline;
+  document.getElementById("chair").textContent = lang.chair;
+  document.getElementById("sofa").textContent = lang.sofa;
+  document.getElementById("almirah").textContent = lang.almirah;
+  document.getElementById("bed").textContent = lang.bed;
+  document.getElementById("tv").textContent = lang.tv;
+  document.getElementById("blanket").textContent = lang.blanket;
+  document.getElementById("mixer").textContent = lang.mixer;
+  document.getElementById("kettle").textContent = lang.kettle;
+  document.getElementById("about-heading").textContent = lang.aboutHeading;
+  document.getElementById("about-text").textContent = lang.aboutText;
+
+  document.querySelector(".lang-btn").textContent = currentLang === "en" ? "हिंदी" : "English";
+}
+</script>
+</body>
+</html>
